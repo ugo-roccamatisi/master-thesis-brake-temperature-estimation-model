@@ -47,8 +47,6 @@ gamma=0, flat runway. Reproduced as-is here, matching the real code.
 
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 from scipy.integrate import cumulative_trapezoid

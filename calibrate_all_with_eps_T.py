@@ -49,8 +49,6 @@ Run: python calibrate_all_with_eps_T.py
 import json, os, time
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 from scipy.integrate import solve_ivp

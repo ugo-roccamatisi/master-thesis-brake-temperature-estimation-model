@@ -45,9 +45,6 @@ import os
 import time
 import numpy as np
 import pandas as pd
-import matplotlib
-if __name__ == '__main__':
-    matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 from scipy.integrate import solve_ivp
@@ -2279,6 +2276,9 @@ def main():
         if args.check_segmentation:
             build_segmentation_figure(t_full, gspd_kt, segments)
             plt.show()
+            print("Segmentation check only: run again without "
+                  "--check-segmentation to calibrate and predict.")
+            return
         sel_idx = parse_flight_spec(args.flights, len(segments))
         print(f"Selected flight(s): {[segments[i]['label'] for i in sel_idx]}")
         fp = data_fingerprint(args.csv) if args.calibration == 'fit-first' else None

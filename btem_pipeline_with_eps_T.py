@@ -82,8 +82,6 @@ CONFIGURATION: edit only the block below.
 import glob, json, os, time
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
 from scipy.integrate import solve_ivp

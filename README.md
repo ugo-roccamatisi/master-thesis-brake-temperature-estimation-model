@@ -4,7 +4,7 @@ A 14-node lumped-parameter thermal model of an aircraft wheel and brake assembly
 
 ![The 14-node thermal network](docs/btem-network.png)
 
-Developed within my Master's thesis with Airbus and Cranfield University (*Physics-Based Lumped-Parameter Thermal Modelling of Aircraft Wheel Assembly to Estimate Brake Temperature on an In-Service A320*, supervised by Dr Fakhre Ali). **This is a sanitized release**: every calibrated parameter value has been replaced by a generic placeholder, and every flight identifier, timestamp and path by an example. No flight data, no fitted values, no derived quantities from confidential data are included. The pipeline is designed to calibrate itself on whatever data you feed it.
+Developed within my Master's thesis with Airbus, Safran and Cranfield University (*Physics-Based Lumped-Parameter Thermal Modelling of Aircraft Wheel Assembly to Estimate Brake Temperature on an In-Service A320*, supervised by Dr Fakhre Ali). **This is a sanitized release**: every calibrated parameter value has been replaced by a generic placeholder, and every flight identifier, timestamp and path by an example. No flight data, no fitted values, no derived quantities from confidential data are included. The pipeline is designed to calibrate itself on whatever data you feed it.
 
 ## Layout
 
@@ -18,10 +18,9 @@ Developed within my Master's thesis with Airbus and Cranfield University (*Physi
 ├── compare_landing_taxi_energy.py   # Kinematic energy reconstruction vs torque comparison
 ├── illustrate_core_second_anchor.py # Calibration anchor illustration
 ├── plot_all_nodes_day.py            # All-node temperature plots over a day
-├── docs/                            # Methodology schematics from the thesis (no data plots)
+├── docs/                            # Methodology schematics (no data plots) and usage guide
 ├── examples/generate_synthetic_csv.py # Generates a non-scientific input-format demo
-├── requirements.txt                 # Python dependencies
-└── docs/usage.md                    # Input schema and CLI guide
+└── requirements.txt                 # Python dependencies
 ```
 
 A usage guide is in [docs/usage.md](docs/usage.md).
@@ -35,14 +34,17 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Feed it a flight CSV (ground speed, radio altitude, brake temperature, gross weight); the pipeline segments, calibrates and predicts.
+Feed it one or more flight CSVs (timestamp, ground speed, gross weight, static air temperature, brake temperatures and landing-gear compression; the full schema is in [docs/usage.md](docs/usage.md)); the pipeline segments, calibrates and predicts.
 
 To inspect the expected CSV structure without proprietary data:
 
 ```bash
 python examples/generate_synthetic_csv.py
 python predict_day_from_csv.py --csv examples/synthetic_day.csv --check-segmentation
+python predict_day_from_csv.py --csv examples/synthetic_day.csv --calibration fit-first
 ```
+
+The first command only displays the detected flight split. The second calibrates on the first flight of the file, then predicts; the multi-start calibration takes several minutes (about 9 min on a single CPU core for the demo file). Without `--calibration fit-first`, the script expects existing calibration bundles (`--core-json-a`, `--core-json-b`).
 
 The generated series is only an ingestion and interface demo. It is not an A320 validation dataset and must not be used to assess model accuracy.
 
